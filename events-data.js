@@ -492,7 +492,15 @@ window.DEFAULT_CALENDAR_DATA = {
       "title": "[젠존제] 태양을 가져온 자 · 로빈 픽업",
       "time": "",
       "category": "game",
-      "memo": "3.4 업데이트 완료 후 시작. 호요버스 공식 보도자료에서 두 에이전트의 변조가 업데이트 첫날 시작됨을 확인. 정확한 시작 시각·종료 일시는 기재하지 않음. 공식 한국어 버전 출시일: https://zenless.hoyoverse.com/m/ko-kr/news/167400 / 호요버스 배포 보도자료: https://www.gamespress.com/tr/Zenless-Zone-Zero-Version-34-The-Finality-of-the-Day-Launches-December (2026-11-26 확인). 시간 기준: Asia/Seoul(KST)."
+      "memo": "3.4 업데이트 완료 후(2026-12-02) 시작. 종료: 2027-01-12 15:59(KST). 공식 한국어 기간 한정 채널 공지: https://zenless.hoyoverse.com/ko-kr/news/167503 / 버전 출시일: https://zenless.hoyoverse.com/m/ko-kr/news/167400 (2026-11-30 확인). 시간 기준: Asia/Seoul(KST)."
+    },
+    {
+      "id": "zzz_2026_v34_phase1_end",
+      "date": "2027-01-12",
+      "title": "[젠존제] 태양을 가져온 자 · 로빈 픽업 종료",
+      "time": "15:59",
+      "category": "game",
+      "memo": "3.4 기간 한정 채널 종료. 공식 한국어 공지: https://zenless.hoyoverse.com/ko-kr/news/167503 (2026-11-30 확인). 시간 기준: Asia/Seoul(KST)."
     }
   ]
 };
@@ -543,3 +551,21 @@ window.DEFAULT_CALENDAR_DATA = {
   } catch {}
 })();
 
+
+// Update only unchanged saved defaults; preserve user edits.
+(() => {
+  try {
+    const key = 'kh_calendar_data_v1';
+    const saved = JSON.parse(localStorage.getItem(key) || 'null');
+    if (!saved || !Array.isArray(saved.events)) return;
+    const before = {"id":"zzz_2026_v34_phase1","date":"2026-12-02","title":"[젠존제] 태양을 가져온 자 · 로빈 픽업","time":"","category":"game","memo":"3.4 업데이트 완료 후 시작. 호요버스 공식 보도자료에서 두 에이전트의 변조가 업데이트 첫날 시작됨을 확인. 정확한 시작 시각·종료 일시는 기재하지 않음. 공식 한국어 버전 출시일: https://zenless.hoyoverse.com/m/ko-kr/news/167400 / 호요버스 배포 보도자료: https://www.gamespress.com/tr/Zenless-Zone-Zero-Version-34-The-Finality-of-the-Day-Launches-December (2026-11-26 확인). 시간 기준: Asia/Seoul(KST)."};
+    const after = {"id":"zzz_2026_v34_phase1","date":"2026-12-02","title":"[젠존제] 태양을 가져온 자 · 로빈 픽업","time":"","category":"game","memo":"3.4 업데이트 완료 후(2026-12-02) 시작. 종료: 2027-01-12 15:59(KST). 공식 한국어 기간 한정 채널 공지: https://zenless.hoyoverse.com/ko-kr/news/167503 / 버전 출시일: https://zenless.hoyoverse.com/m/ko-kr/news/167400 (2026-11-30 확인). 시간 기준: Asia/Seoul(KST)."};
+    let changed = false;
+    saved.events = saved.events.map(event => {
+      if (!Object.keys(before).every(field => event[field] === before[field])) return event;
+      changed = true;
+      return { ...event, ...after };
+    });
+    if (changed) localStorage.setItem(key, JSON.stringify(saved));
+  } catch {}
+})();
