@@ -501,6 +501,22 @@ window.DEFAULT_CALENDAR_DATA = {
       "time": "15:59",
       "category": "game",
       "memo": "3.4 기간 한정 채널 종료. 공식 한국어 공지: https://zenless.hoyoverse.com/ko-kr/news/167503 (2026-11-30 확인). 시간 기준: Asia/Seoul(KST)."
+    },
+    {
+      "id": "wuwa_2026_v40_cyberpunk",
+      "date": "2026-12-22",
+      "title": "[명조] 루시 · 레베카 콜라보 복각",
+      "time": "",
+      "category": "game",
+      "memo": "4.0 업데이트 완료 후 시작. 종료: 2027-02-01 12:59(KST). 공식 한국어 콜라보 복각 공지 첨부 P1: https://game.naver.com/lounge/WutheringWaves/board/detail/8574567 / 4.0 출시일: https://game.naver.com/lounge/WutheringWaves/board/detail/8574566 (2026-12-12 확인). 시간 기준: Asia/Seoul(KST)."
+    },
+    {
+      "id": "wuwa_2026_v40_cyberpunk_end",
+      "date": "2027-02-01",
+      "title": "[명조] 루시 · 레베카 콜라보 복각 종료",
+      "time": "12:59",
+      "category": "game",
+      "memo": "공식 한국어 콜라보 복각 공지 첨부 P1에서 두 캐릭터 종료 일시 확인: https://game.naver.com/lounge/WutheringWaves/board/detail/8574567 (2026-12-12 확인). 시간 기준: Asia/Seoul(KST)."
     }
   ]
 };
