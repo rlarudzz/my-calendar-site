@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;800&family=Pretendard:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./widget.css?v=20260924-widget3" />
-</head>
+<link rel="stylesheet" href="./extras.css"><link rel="manifest" href="./calendar.webmanifest"><meta name="theme-color" content="#235980"></head>
 <body>
   <div class="widget-shell" id="widgetShell">
     <div class="widget-glow glow-a"></div>
@@ -43,6 +43,7 @@
       <div><b>WUTHERING WAVES</b><span>LOW-MOTION RESONANCE</span></div>
     </section>
 
+    <section id="banners" aria-label="게임 픽업"></section>
     <section class="panel two-col" id="schedulePanel">
       <div class="card" id="todayCard">
         <div class="card-title">오늘 일정</div>
@@ -165,7 +166,16 @@
         </select>
       </label>
 
-      <div class="settings-note">
+      <div class="kh-tools">
+  <div class="kh-line"><span id="syncInfo" role="status"></span><button id="syncBtn">지금 확인</button><button id="notifyBtn"></button></div>
+  <details id="cloudBox"><summary id="cloudInfo">개인 일정 연결</summary>
+    <p id="cloudHint">처음에는 프로젝트 소유자 이메일과 새 일정표 전용 비밀번호로 가입하고 메일을 확인하세요. 이후 각 기기에서 로그인하면 일정이 합쳐집니다. 개인 기기에서만 사용하세요.</p>
+    <form id="credentials"><input id="loginEmail" type="email" autocomplete="username" placeholder="소유자 이메일" required><input id="loginPass" type="password" autocomplete="current-password" minlength="10" placeholder="일정표 비밀번호 10자 이상" required><button>로그인</button><button id="signup">처음 가입</button></form>
+    <button hidden id="disconnect">연결 해제</button>
+    <p>일정 변경 전 최근 10회 자동 백업 · 메모장과 테마는 기기별 저장 · 알림은 실행 중 3일 전, 전날, 당일에 표시</p>
+    <select id="restoreList" aria-label="일정 복구"></select><label>개인 일정 불러오기<input type="file" id="privateFile" accept=".json"></label>
+  </details>
+</div><div class="settings-note">
         위젯 설정은 이 PC에 저장돼요. 일정 데이터는 GitHub 캘린더와 계속 연결됩니다.
       </div>
 
@@ -175,7 +185,8 @@
     <div id="resizeGrip" class="resize-grip" title="잡고 드래그해서 크기 조절" aria-label="크기 조절"></div>
   </div>
 
-  <script src="./events-data.js?v=20261030-calendar"></script>
-  <script src="./widget.js?v=20260924-widget3"></script>
-</body>
+  <script src="./events-data.js?v=20261214-v2"></script>
+  <script src="./sync.js"></script>
+  <script src="./widget.js?v=20261214-v2"></script>
+<script src="./cloud.js"></script></body>
 </html>

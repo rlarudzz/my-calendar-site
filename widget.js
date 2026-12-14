@@ -46,20 +46,10 @@
   settings.windowHeight = Math.max(420, Math.min(1100, Number(settings.windowHeight)));
   localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
 
-  let stored = null;
-  try { stored = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null'); } catch {}
-  const baseData = JSON.parse(JSON.stringify(fallback));
-  const merged = new Map();
-  (baseData.events || []).forEach(e => merged.set(e.id, e));
-  if (stored && Array.isArray(stored.events)) stored.events.forEach(e => merged.set(e.id, e));
-  const data = {
-    categories: stored && Array.isArray(stored.categories) && stored.categories.length ? stored.categories : (baseData.categories || []),
-    events: Array.from(merged.values())
-  };
-
+  let data=KH.data();
   const categoryById = (id) => data.categories.find(c => c.id === id) || { name:'기타', color:'#7b92ad', bg:'#eef3f8' };
-  const today = new Date();
-  const todayYMD = toYMD(today);
+  let today = new Date();
+  let todayYMD = toYMD(today);
 
   function postHost(message) {
     try { window.chrome?.webview?.postMessage(message); } catch {}
@@ -187,10 +177,10 @@
     $('#todayText').textContent = `${today.getFullYear()}.${pad(today.getMonth()+1)}.${pad(today.getDate())} ${days[today.getDay()]}`;
 
     const allUpcoming=upcomingEvents();
-    const next=allUpcoming[0];
+    const next=allUpcoming.find(e=>KH.instant(e,true)>=Date.now());
     if (next) {
       $('#nextTitle').textContent=next.title;
-      $('#nextMeta').textContent=`${next.date}${next.time ? ' · '+next.time : ''}${next.category ? ' · '+categoryById(next.category).name : ''}`;
+      $('#nextMeta').textContent=`D-${KH.days(next.date,todayYMD)} · ${next.date}${next.time ? ' · '+next.time : ''}${next.category ? ' · '+categoryById(next.category).name : ''}`;
     } else {
       $('#nextTitle').textContent='등록된 일정이 없어요.';
       $('#nextMeta').textContent='일정을 추가하면 여기에 표시돼요.';
@@ -348,7 +338,13 @@
   });
   scheduleClock();
 
-  if(settings.refreshMinutes>0){
-    setTimeout(()=>location.reload(),settings.refreshMinutes*60*1000);
-  }
+  KH.attach(next=>{data=next;today=new Date();todayYMD=toYMD(today);render()},()=>settings.refreshMinutes);
+  $('#privateFile').onchange=async ev=>{
+    try{
+      const list=KH.check(JSON.parse(await ev.target.files[0].text()).events);
+      const ids=new Set(data.events.map(e=>e.id));
+      KH.save([...data.events,...list.filter(e=>!ids.has(e.id))],'파일 병합 전');
+      data=KH.data();render();KH.paint();alert('일정 병합 완료');
+    }catch{alert('일정 파일과 저장 공간을 확인하세요.')}
+  };
 })();

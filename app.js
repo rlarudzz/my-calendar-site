@@ -12,22 +12,7 @@
   const parseYMD = (s) => { const [y,m,d]=s.split('-').map(Number); return new Date(y,m-1,d); };
   const countSameDate = (arr, ymd) => arr.filter(e => e.date === ymd).length;
 
-  let stored = null;
-  try { stored = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null'); } catch {}
-  const baseData = JSON.parse(JSON.stringify(fallback));
-  let data = baseData;
-  if (stored && Array.isArray(stored.events)) {
-    const merged = new Map();
-    (baseData.events || []).forEach(e => merged.set(e.id, e));
-    stored.events.forEach(e => merged.set(e.id, e));
-    data = {
-      version: 1,
-      categories: Array.isArray(stored.categories) && stored.categories.length ? stored.categories : baseData.categories,
-      events: Array.from(merged.values())
-    };
-  }
-  if (!Array.isArray(data.categories) || !data.categories.length) data.categories = fallback.categories;
-
+  let data=KH.data();
   const notes = (() => { try { return JSON.parse(localStorage.getItem(NOTE_KEY) || '{}'); } catch { return {}; } })();
   const theme = (() => { try { return JSON.parse(localStorage.getItem(THEME_KEY) || '{}'); } catch { return {}; } })();
 
@@ -55,7 +40,7 @@
     }
   };
 
-  const today = new Date();
+  let today = new Date();
   let viewDate = new Date(today.getFullYear(), today.getMonth(), 1);
   let selectedDate = toYMD(today);
 
@@ -69,7 +54,10 @@
   const dayAgendaList = $('#dayAgendaList');
   const form = $('#eventForm');
 
-  const save = () => localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+  function save(){
+    try{KH.save(data.events);data=KH.data();KH.paint()}
+    catch(err){data=KH.data();alert('저장 실패 · 저장 공간과 입력값을 확인하세요.');throw err}
+  }
   const saveNotes = () => localStorage.setItem(NOTE_KEY, JSON.stringify(notes));
   const saveTheme = () => localStorage.setItem(THEME_KEY, JSON.stringify(theme));
   const categoryById = (id) => data.categories.find(c => c.id === id) || data.categories[0] || {name:'기타', color:'#999', bg:'#eee'};
@@ -161,7 +149,7 @@
   }
 
   function renderFocus() {
-    const first = upcomingEvents()[0];
+    const first = upcomingEvents().find(e=>KH.instant(e,true)>=Date.now());
     if (!first) {
       $('#nextFocusTitle').textContent = '등록된 일정이 없어요.';
       $('#nextFocusMeta').textContent = '일정을 추가하면 여기에 보여줘.';
@@ -169,7 +157,7 @@
     }
     const c = categoryById(first.category);
     $('#nextFocusTitle').textContent = first.title;
-    $('#nextFocusMeta').textContent = `${first.date}${first.time ? ' · ' + first.time : ''} · ${c.name}`;
+    $('#nextFocusMeta').textContent = `D-${KH.days(first.date,KH.day(new Date()))} · ${first.date}${first.time ? ' · ' + first.time : ''} · ${c.name}`;
   }
 
   function renderNotes() {
@@ -409,17 +397,19 @@
     reader.onload = () => {
       try {
         const incoming = JSON.parse(reader.result);
-        if (!Array.isArray(incoming.events)) throw new Error('invalid');
-        data = {
-          version: 1,
-          categories: Array.isArray(incoming.categories) && incoming.categories.length ? incoming.categories : fallback.categories,
-          events: incoming.events,
-        };
-        Object.assign(notes, incoming.notes || {});
-        Object.assign(theme, incoming.theme || {});
-        save();
+        KH.check(incoming.events);
+        const map=new Map(data.events.map(e=>[e.id,e]));
+        for(const e of incoming.events)if(!incoming.privateMerge||!map.has(e.id))map.set(e.id,e);
+        KH.save([...map.values()],'파일 병합 전');
+        data=KH.data();
+        for(const [k,v] of Object.entries(incoming.notes||{}))if((k==='quick'||/^\d{4}-\d\d$/.test(k))&&typeof v==='string')notes[k]=v;
         saveNotes();
-        saveTheme();
+        $('#quickNote').value=notes.quick||'';
+        if(incoming.theme && confirm('백업한 테마도 적용할까요?')){
+          for(const [k,v] of Object.entries(incoming.theme))if(/^[a-zA-Z]+$/.test(k)&&typeof v==='string'&& !/["()]/.test(v))theme[k]=v;
+          saveTheme();
+        }
+        KH.paint();
         renderCategories();
         applyTheme();
         renderAll();
@@ -447,4 +437,15 @@
   renderCategories();
   applyTheme();
   renderAll();
+  KH.attach(next=>{
+    const newDay=new Date();
+    if(selectedDate===toYMD(today)&&toYMD(newDay)!==selectedDate){
+      selectedDate=toYMD(newDay);
+      if(viewDate.getMonth()===today.getMonth()&&viewDate.getFullYear()===today.getFullYear())viewDate=new Date(newDay.getFullYear(),newDay.getMonth(),1);
+    }
+    today=newDay; data=next;
+    $('#todayLabel').textContent=(today.getMonth()+1)+'.'+today.getDate();
+    renderAll();
+    if(dayAgendaDialog.open)renderDayAgenda();
+  },()=>5);
 })();

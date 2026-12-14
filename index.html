@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;800&family=Pretendard:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./style.css?v=20260924-1457" />
-</head>
+<link rel="stylesheet" href="./extras.css"><link rel="manifest" href="./calendar.webmanifest"><meta name="theme-color" content="#235980"></head>
 <body>
   <div class="fx fx-a"></div>
   <div class="fx fx-b"></div>
@@ -122,7 +122,16 @@
         </div>
       </section>
 
-      <header class="calendar-header">
+      <div class="kh-tools">
+  <div class="kh-line"><span id="syncInfo" role="status"></span><button id="syncBtn">지금 확인</button><button id="notifyBtn"></button></div>
+  <details id="cloudBox"><summary id="cloudInfo">개인 일정 연결</summary>
+    <p id="cloudHint">처음에는 프로젝트 소유자 이메일과 새 일정표 전용 비밀번호로 가입하고 메일을 확인하세요. 이후 각 기기에서 로그인하면 일정이 합쳐집니다. 개인 기기에서만 사용하세요.</p>
+    <form id="credentials"><input id="loginEmail" type="email" autocomplete="username" placeholder="소유자 이메일" required><input id="loginPass" type="password" autocomplete="current-password" minlength="10" placeholder="일정표 비밀번호 10자 이상" required><button>로그인</button><button id="signup">처음 가입</button></form>
+    <button hidden id="disconnect">연결 해제</button>
+    <p>일정 변경 전 최근 10회 자동 백업 · 메모장과 테마는 기기별 저장 · 알림은 실행 중 3일 전, 전날, 당일에 표시</p>
+    <select id="restoreList" aria-label="일정 복구"></select>
+  </details>
+</div><section id="banners" aria-label="게임 픽업"></section><header class="calendar-header">
         <button class="icon-btn" id="prevMonth" aria-label="이전 달">‹</button>
         <div class="month-title-wrap">
           <div class="eyebrow">PERSONAL CALENDAR</div>
@@ -202,7 +211,7 @@
           <button id="exportBtn" class="soft-btn">일정 내보내기</button>
           <label class="upload-btn">일정 불러오기<input id="importInput" type="file" accept="application/json" /></label>
         </div>
-        <p class="help-text">나중에 일정표만 보내주면 이 데이터 구조로 내가 다시 반영해줄 수 있어.</p>
+        <p class="help-text">개인 복원 파일은 기존 일정을 유지하며 병합합니다. 일반 백업은 같은 ID의 일정을 덮어씁니다.</p>
       </section>
     </aside>
 
@@ -255,7 +264,8 @@
     </form>
   </dialog>
 
-  <script src="./events-data.js?v=20261030-calendar"></script>
-  <script src="./app.js?v=20260924-1457"></script>
-</body>
+  <script src="./events-data.js?v=20261214-v2"></script>
+  <script src="./sync.js"></script>
+  <script src="./app.js?v=20261214-v2"></script>
+<script src="./cloud.js"></script></body>
 </html>

@@ -1,0 +1,17 @@
+.kh-tools,#banners{font:500 13px/1.55 system-ui,sans-serif;color:#203855;background:#f3f9ffed;border-radius:16px;padding:10px 14px;margin:8px 0;overflow-wrap:anywhere;min-width:0}
+.kh-tools button,.kh-tools input,.kh-tools select{border:1px solid #cfdeed;border-radius:9px;font:inherit;background:white;color:#20446c;padding:6px 9px;margin:3px;max-width:95%}
+.kh-tools button,summary{cursor:pointer}
+.kh-tools button:hover,.kh-tools button:focus{background:#d6edff}
+.kh-line{display:flex;align-items:center;flex-wrap:wrap}
+#syncInfo{margin-right:auto}
+#cloudInfo{padding:5px 0;color:#265892;font-weight:700}
+#banners summary{font-weight:650;padding:6px 0}
+#banners details+details{border-top:1px solid #dce8ef}
+#banners progress{display:block;width:100%;height:6px;accent-color:#248d91;margin-top:4px}
+#banners p{font-size:12px;margin:0 0 8px}
+#widgetShell #banners{max-height:80px;overflow:auto;flex:none;margin:0;padding:4px 10px;font-size:11px}
+#widgetShell.calendar-only #banners{display:none}
+#widgetShell:not(.calendar-only){overflow-y:auto;scrollbar-width:thin}
+#widgetShell .settings-panel{overflow-y:auto}
+@media(max-width:1180px){.app-shell>.calendar-panel{order:-1}.app-shell,.calendar-panel,.left-rail,.right-rail{min-width:0;max-width:100%}}
+@media(max-width:700px){.app-shell{grid-template-columns:minmax(0,1fr);padding:6px}.calendar-panel{padding:9px}.hero-strip{display:none}.day-cell{min-width:0;overflow:hidden}.event-time,.event-dot{display:none}.event-chip{font-size:10px;padding:2px}.kh-tools,#banners{font-size:12px}.calendar-actions{flex-wrap:wrap}}
