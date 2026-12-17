@@ -185,9 +185,9 @@ window.DEFAULT_CALENDAR_DATA = {
       "id": "zzz_2027_v34_kafka",
       "date": "2027-01-01",
       "title": "[젠존제] 카프카 콜라보 픽업",
-      "time": "",
+      "time": "13:00",
       "category": "game",
-      "memo": "공식 한국어 혜택 속보에서 2027년 1월 1일부터 기간 한정 변조에 추가됨을 확인. 시작 시각·종료 일시는 공식 확인 전이므로 기재하지 않음. 출처: https://zenless.hoyoverse.com/m/ko-kr/news/167400 (2026-11-25 확인)."
+      "memo": "2027-01-01 13:00 ~ 2027-01-21 15:59. 공식 특별 방송 정보 일람 2편 변조 예고 https://www.hoyolab.com/article/47507255 (2026-12-17 확인, KST) / https://zenless.hoyoverse.com/m/ko-kr/news/167400"
     },
     {
       "id": "zzz_2026_v34_phase1",
@@ -220,6 +220,38 @@ window.DEFAULT_CALENDAR_DATA = {
       "time": "12:59",
       "category": "game",
       "memo": "공식 한국어 콜라보 복각 공지 첨부 P1에서 두 캐릭터 종료 일시 확인: https://game.naver.com/lounge/WutheringWaves/board/detail/8574567 (2026-12-12 확인). 시간 기준: Asia/Seoul(KST)."
+    },
+    {
+      "id": "zzz_2027_v34_kafka_end",
+      "date": "2027-01-21",
+      "title": "[젠존제] 카프카 콜라보 픽업 종료",
+      "time": "15:59",
+      "category": "game",
+      "memo": "공식 특별 방송 정보 일람 2편 변조 예고 https://www.hoyolab.com/article/47507255 (2026-12-17 확인, KST)"
+    },
+    {
+      "id": "zzz_2027_v34_alice",
+      "date": "2027-01-01",
+      "title": "[젠존제] 앨리스 복각",
+      "time": "13:00",
+      "category": "game",
+      "memo": "2027-01-01 13:00 ~ 2027-01-12 15:59. 공식 특별 방송 정보 일람 2편 변조 예고 https://www.hoyolab.com/article/47507255 (2026-12-17 확인, KST)"
+    },
+    {
+      "id": "zzz_2027_v34_alice_end",
+      "date": "2027-01-12",
+      "title": "[젠존제] 앨리스 복각 종료",
+      "time": "15:59",
+      "category": "game",
+      "memo": "공식 특별 방송 정보 일람 2편 변조 예고 https://www.hoyolab.com/article/47507255 (2026-12-17 확인, KST)"
+    },
+    {
+      "id": "wuwa_2026_v40_phase1",
+      "date": "2026-12-22",
+      "title": "[명조] 안나 픽업 · 에이메스 · 모니에 복각",
+      "time": "",
+      "category": "game",
+      "memo": "4.0 업데이트 후 1단계 튜닝. 공식 미리 보기 4번째 이미지 https://game.naver.com/lounge/WutheringWaves/board/detail/8574655 / 업데이트 일정 https://game.naver.com/lounge/WutheringWaves/board/detail/8585476 (2026-12-17 확인, KST)"
     }
   ]
 };
