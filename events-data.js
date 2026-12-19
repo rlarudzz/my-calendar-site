@@ -251,7 +251,31 @@ window.DEFAULT_CALENDAR_DATA = {
       "title": "[명조] 안나 픽업 · 에이메스 · 모니에 복각",
       "time": "",
       "category": "game",
-      "memo": "4.0 업데이트 후 1단계 튜닝. 공식 미리 보기 4번째 이미지 https://game.naver.com/lounge/WutheringWaves/board/detail/8574655 / 업데이트 일정 https://game.naver.com/lounge/WutheringWaves/board/detail/8585476 (2026-12-17 확인, KST)"
+      "memo": "4.0 업데이트 후 1단계 튜닝. 공식 미리 보기 4번째 이미지 https://game.naver.com/lounge/WutheringWaves/board/detail/8574655 / 업데이트 일정 https://game.naver.com/lounge/WutheringWaves/board/detail/8585476 (2026-12-17 확인, KST) 종료 2027-01-14 10:59. 공식 4.0 업데이트 소개 P4 및 이벤트 노트 https://game.naver.com/lounge/WutheringWaves/board/detail/8602997 (2026-12-19 확인, KST)"
+    },
+    {
+      "id": "wuwa_2026_v40_phase1_end",
+      "date": "2027-01-14",
+      "title": "[명조] 안나 픽업 · 에이메스 · 모니에 복각 종료",
+      "time": "10:59",
+      "category": "game",
+      "memo": "공식 4.0 업데이트 소개 P4 및 이벤트 노트 https://game.naver.com/lounge/WutheringWaves/board/detail/8602997 (2026-12-19 확인, KST)"
+    },
+    {
+      "id": "wuwa_2027_v40_phase2",
+      "date": "2027-01-14",
+      "title": "[명조] 루시엘 픽업 · 청초 · 데니아 복각",
+      "time": "11:00",
+      "category": "game",
+      "memo": "4.0 2단계. 2027-01-14 11:00 ~ 2027-02-01 12:59. 공식 4.0 업데이트 소개 P4 및 이벤트 노트 https://game.naver.com/lounge/WutheringWaves/board/detail/8602997 (2026-12-19 확인, KST)"
+    },
+    {
+      "id": "wuwa_2027_v40_phase2_end",
+      "date": "2027-02-01",
+      "title": "[명조] 루시엘 픽업 · 청초 · 데니아 복각 종료",
+      "time": "12:59",
+      "category": "game",
+      "memo": "공식 4.0 업데이트 소개 P4 및 이벤트 노트 https://game.naver.com/lounge/WutheringWaves/board/detail/8602997 (2026-12-19 확인, KST)"
     }
   ]
 };
